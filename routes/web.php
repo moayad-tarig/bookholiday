@@ -8,15 +8,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $posts = Post::where('status', 'published')->get();
+
     return view('welcome', compact('posts'));
 })->name('home');
 Route::get('/show/{id}', function () {
     $posts = Post::all();
+
     return view('welcome', compact('posts'));
 })->name('posts.show');
-
-
-
 
 Route::middleware('auth')->group(function () {
     Route::get('/post', [UserPostController::class, 'index'])->name('post');
@@ -29,11 +28,10 @@ Route::get('dashboard/post/{post}/reject', [AdminPostController::class, 'reject'
 Route::get('/dashboard', [AdminPostController::class, 'index'])->middleware(['auth', 'verified', 'isAdmin'])->name('dashboard');
 Route::get('/dashboard/post/{post}', [AdminPostController::class, 'show'])->middleware(['auth', 'verified', 'isAdmin'])->name('dashboard.post.show');
 
-
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

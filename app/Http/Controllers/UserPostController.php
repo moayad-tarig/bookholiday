@@ -12,10 +12,11 @@ class UserPostController extends Controller
      */
     public function index()
     {
-        if(auth()->user()->isAdmin()) {
+        if (auth()->user()->isAdmin()) {
             return redirect()->route('dashboard');
         }
         $posts = Post::where('user_id', auth()->user()->id)->get();
+
         return view('users.posts.index', ['posts' => $posts]);
     }
 
@@ -38,8 +39,8 @@ class UserPostController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:1024',
         ]);
 
-                $path = $request->file('image')->store('images', 'public');
-                // TODO :: should create randome name to save image 
+        $path = $request->file('image')->store('images', 'public');
+        // TODO :: should create randome name to save image
         Post::create([
             'title' => $validatedData['title'],
             'content' => $validatedData['content'],
@@ -47,6 +48,7 @@ class UserPostController extends Controller
             'user_id' => auth()->user()->id,
             'status' => 'pending',
         ]);
+
         return redirect()->back()->with('success', 'Post created successfully.');
     }
 
@@ -80,6 +82,7 @@ class UserPostController extends Controller
     public function destroy(string $id)
     {
         Post::where('id', $id)->delete();
+
         return back()->with('success', 'Post deleted successfully.');
     }
 }

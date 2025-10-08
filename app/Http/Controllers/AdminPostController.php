@@ -14,7 +14,6 @@ class AdminPostController extends Controller
     {
         $posts = Post::all();
 
-
         return view('dashboard', ['posts' => $posts]);
     }
 
@@ -45,9 +44,7 @@ class AdminPostController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-    }
+    public function edit(string $id) {}
 
     /**
      * Update the specified resource in storage.
@@ -60,12 +57,15 @@ class AdminPostController extends Controller
     public function approve(Post $post)
     {
         $post->update(['status' => 'published']);
-           return response()->json(['status' => 'success']);
+
+        return response()->json(['status' => 'success']);
     }
+
     public function reject(Post $post)
     {
 
         $post->update(['status' => 'rejected']);
+
         return response()->json(['status' => 'success']);
     }
 
